@@ -39,6 +39,18 @@ class HomepageTests(unittest.TestCase):
         self.assertIn('aria-hidden', self.js)
         self.assertIn(':focus-visible', self.css)
 
+    def test_phone_hero_is_compact_and_desktop_rules_unchanged(self):
+        phone = self.css.split('/* Phone hero (2026-11-28)', 1)[1]
+        block = phone.split('@media (max-width: 768px) {', 1)[1].split('\n}\n', 1)[0]
+        for rule in ('.homepage-hero { min-height: auto; align-items: flex-start; }',
+                     '.homepage-page .main-header { background: rgb(237, 244, 247); }',
+                     '.home-controls { position: absolute;',
+                     '.home-controls .home-rotation { font-size: 0; }'):
+            self.assertIn(rule, block)
+        # Desktop hero keeps the one-screen layout from before.
+        self.assertIn('min-height: 100svh;', self.css.split('@media', 1)[0])
+        self.assertIn("rotation.dataset.state = paused ? 'paused' : 'playing';", self.js)
+
     def test_offer_has_only_approved_terms(self):
         offer = re.search(r'<section class="winter-planning.*?</section>', self.html, re.S).group()
         for phrase in ('Book your spring roof now.', 'Save 5%.', '5% off your spring roof.', 'Metal roofing, year-round'):

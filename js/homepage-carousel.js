@@ -19,6 +19,7 @@
     function stopTimer() { window.clearInterval(timer); timer = null; }
     function sync() {
         rotation.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
+        rotation.dataset.state = paused ? 'paused' : 'playing';
         liveRegion.setAttribute('aria-live', paused ? 'polite' : 'off');
         status.setAttribute('aria-live', paused ? 'polite' : 'off');
         if (!paused && !hovered && inView && !document.hidden) {

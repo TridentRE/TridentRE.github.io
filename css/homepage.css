@@ -75,3 +75,28 @@
 .homepage-trust-strip { background: var(--hero-bg); }
 .homepage-trust-strip .trust-track { flex-wrap: wrap; justify-content: center; gap: 1.5rem 2.5rem; animation: none; padding-right: 1rem; }
 .homepage-trust-strip .trust-item { max-width: 100%; white-space: normal; color: var(--accent-light); filter: none; font-family: inherit; font-size: .8rem; }
+
+/* Phone hero (2026-11-28): content starts under the header, slideshow controls
+   shrink to three small icon buttons beside "Explore below", header matches inner pages.
+   Desktop (>768px) is untouched. */
+@media (max-width: 768px) {
+    .homepage-page .main-header { background: rgb(237, 244, 247); }
+    .homepage-hero { min-height: auto; align-items: flex-start; }
+    .home-content { position: relative; padding: 96px 1.5rem 1.25rem; }
+    .home-slide h2 { margin: .6rem 0 .75rem; }
+    .home-ctas { flex-direction: column; gap: .65rem; margin-top: 1.25rem; max-width: 480px; }
+    .home-ctas .btn { width: 100%; justify-content: center; text-align: center; }
+    .home-trust { gap: .35rem 1rem; margin-top: 1.25rem; font-size: .78rem; }
+    .home-explore { display: flex; align-items: center; min-height: 40px; margin-top: 1rem; padding-top: .75rem; border-top: 1px solid rgba(237, 244, 247, .14); }
+    .home-controls { position: absolute; right: 1.5rem; bottom: 1.25rem; margin: 0; gap: .4rem; flex-wrap: nowrap; }
+    .home-controls button { width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 50%; border-color: rgba(237, 244, 247, .35); background: rgba(26, 45, 58, .6); font-size: 1rem; line-height: 1; }
+    .home-controls .home-rotation { font-size: 0; }
+    .home-controls .home-rotation::before { content: "\275A\275A" / ""; font-size: .7rem; letter-spacing: -.1em; }
+    .home-controls .home-rotation[data-state="paused"]::before { content: "\25B6" / ""; font-size: .8rem; letter-spacing: 0; }
+    .home-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; min-width: 0; }
+}
+@media (max-width: 360px) {
+    .home-content { padding-left: 1rem; padding-right: 1rem; }
+    .home-controls { right: 1rem; gap: .3rem; }
+    .home-controls button { width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0; }
+}

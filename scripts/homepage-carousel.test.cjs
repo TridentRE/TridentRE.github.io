@@ -3,7 +3,7 @@ const source=fs.readFileSync(path.join(__dirname,'../js/homepage-carousel.js'),'
 function setup({touch=false,reduced=false}={}){
  function element(){
   const events={};
-  return {textContent:'',hidden:true,attrs:{},events,
+  return {textContent:'',hidden:true,attrs:{},dataset:{},events,
    addEventListener:(n,f)=>events[n]=f,
    setAttribute(n,v){this.attrs[n]=v;},
    classList:{toggle(){}},
@@ -51,8 +51,9 @@ test('fine mouse hover pauses and resumes; touch compatibility events cannot sti
 test('focus and pause button pause, manual controls remain usable',()=>{
  const s=setup();s.hero.fire('focusin');assert.equal(s.timer(),null);
  s.elements['.home-next'].fire('click');assert.equal(s.elements['.home-status'].textContent,'2 / 7');
- s.elements['.home-rotation'].fire('click');assert.equal(s.timer().ms,5000);
- s.elements['.home-rotation'].fire('click');assert.equal(s.timer(),null);
+ assert.equal(s.elements['.home-rotation'].dataset.state,'paused');
+ s.elements['.home-rotation'].fire('click');assert.equal(s.timer().ms,5000);assert.equal(s.elements['.home-rotation'].dataset.state,'playing');
+ s.elements['.home-rotation'].fire('click');assert.equal(s.timer(),null);assert.equal(s.elements['.home-rotation'].dataset.state,'paused');
 });
 test('reduced motion defaults to manual navigation',()=>{
  const s=setup({reduced:true});assert.equal(s.timer(),null);
