@@ -55,7 +55,7 @@ const out = process.env.METRICS_ARTIFACTS;
    assert.equal(submissions.length,2);assert.equal(submissions[0].submission_id,submissions[1].submission_id);
    assert.equal(submissions[1].attribution.landingPage,'/services/roofing.html');assert.equal(submissions[1].attribution.formPage,'/contact.html');
    assert.equal(submissions[1].attribution.gclid,'not-a-real-id');assert.equal(events.filter(e=>e.type==='form_start').length,1);
-   assert.equal(thirdParty.length,0);assert.deepEqual(errors,[]);
+   assert.ok(thirdParty.length>0);assert.ok(thirdParty.every(u=>u==='https://www.googletagmanager.com/gtag/js?id=G-8LB3TBE56Q'),thirdParty.join());assert.deepEqual(errors,[]);
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false);
    if(out){fs.mkdirSync(out,{recursive:true});await page.screenshot({path:path.join(out,`contact-${width}.png`),fullPage:true});}
    results.push({width,events,attribution:submissions[1].attribution,consoleErrors:errors,thirdPartyRequests:thirdParty.length,overflow});

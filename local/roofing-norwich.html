@@ -1,7 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8LB3TBE56Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // Page URLs keep only campaign tags (utm_*, gclid, gbraid, wbraid); referrers drop query text.
+  gtag('config', 'G-8LB3TBE56Q', {
+    page_location: location.origin + location.pathname + (location.search.match(/[?&](utm_[a-z]+|gclid|gbraid|wbraid)=[^&#]*/g) || []).join('').replace(/^&/, '?'),
+    page_referrer: document.referrer.split(/[?#]/)[0]
+  });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Roofing Contractor in Norwich, Ontario | Trident Roofing</title>
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <meta name="description" content="Roof repair and replacement in Norwich, Ontario. Trident Roofing &amp; Exteriors — IKO shingles, free inspections, storm damage, and quality installation in Oxford County.">

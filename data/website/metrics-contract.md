@@ -80,7 +80,8 @@ remains the separate development endpoint. No events on localhost/lookalikes.
 ## Optional provider configuration
 
 `js/analytics-config.js`, `window.TRIDENT_ANALYTICS_CONFIG`:
-`GA4_ID: ''` and `CLARITY_ID: ''`. Both OFF. Non-empty valid IDs activate only
+`GA4_ID: 'G-8LB3TBE56Q'` (ON since 2026-11-28; every page also has the standard
+Google tag in `<head>`, which owns the page_view) and `CLARITY_ID: ''` (OFF). Non-empty valid IDs activate only
 their provider. Enabled GA records page_view (config send_page_view), click_call,
 and generate_lead; page/referrer URLs omit queries/fragments. Enabling Clarity
 requires its normal privacy/consent review; no session replay loads while OFF.
