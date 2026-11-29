@@ -50,14 +50,14 @@ last-touch campaign fields without changing the original landing/time.
 Contact submissions include the flattened last-touch attribution plus formPage.
 See [the wire contract](data/website/metrics-contract.md) for caps and semantics.
 
-**GA4 and Clarity are OFF.** The only configuration location is
-`js/analytics-config.js`: `window.TRIDENT_ANALYTICS_CONFIG.GA4_ID` and
-`window.TRIDENT_ANALYTICS_CONFIG.CLARITY_ID`, both empty strings. Empty/invalid
-IDs load nothing and create no third-party queues. Set the approved IDs there
-(`G-…` for GA4; Clarity project ID only, not a whole script), then release through
-the normal backup/review process. Enabled GA4 records a page view, `click_call`
-on tel taps and `generate_lead` only after a saved request. GA page URLs and
-referrers omit query strings and fragments. Review privacy/consent settings
+**GA4 is ON (G-8LB3TBE56Q, since 2026-11-28); Clarity is OFF.** Every page carries
+the standard Google tag (gtag.js) right after `<meta charset>` in `<head>`, so Google's
+tag checks and Search Console's "Google Analytics" verification can see it. Its page
+URL keeps only campaign tags (utm_*, gclid, gbraid, wbraid) and its referrer drops
+query text. `js/analytics-config.js` holds the same GA4 ID (and the empty
+`CLARITY_ID`); `js/website-metrics.js` sends `click_call` on tel taps and
+`generate_lead` only after a saved request, and loads gtag itself only on a page
+that lacks the head tag. Changing the GA4 ID means changing both places. Review privacy/consent settings
 before enabling either third-party provider.
 
 Anonymous `call_tap`, first `form_start` per page load, and successful

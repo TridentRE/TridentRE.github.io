@@ -78,7 +78,8 @@
     var node = document.createElement('script');
     node.async = true; node.src = src; document.head.appendChild(node);
   }
-  if (ga) {
+  // Pages carry the standard Google tag in <head>; load here only if a page lacks it.
+  if (ga && typeof window.gtag !== 'function') {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
@@ -113,7 +114,7 @@
         }).catch(function () {});
       } catch (_) { /* Metrics must never block a call or a request. */ }
     }
-    if (ga && (type === 'call_tap' || type === 'form_submit')) {
+    if (ga && typeof window.gtag === 'function' && (type === 'call_tap' || type === 'form_submit')) {
       window.gtag('event', type === 'call_tap' ? 'click_call' : 'generate_lead', {
         page_path: payload.page, page_location: window.location.origin + payload.page
       });

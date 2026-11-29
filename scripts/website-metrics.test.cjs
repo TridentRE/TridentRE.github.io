@@ -5,10 +5,11 @@ const vm = require('node:vm');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../js/website-metrics.js'), 'utf8');
 const KEY = 'trident.attribution.v1';
-function fixture({url='https://www.tridentroofingandexteriors.ca/services/roofing.html?utm_source=google&utm_medium=cpc&gclid=click-id', referrer='https://google.ca/search?q=private#secret', storage=new Map(), denied=false, config={}, beacon=true}={}) {
+function fixture({url='https://www.tridentroofingandexteriors.ca/services/roofing.html?utm_source=google&utm_medium=cpc&gclid=click-id', referrer='https://google.ca/search?q=private#secret', storage=new Map(), denied=false, config={}, beacon=true, gtag}={}) {
   const events={}, beacons=[], fetches=[], scripts=[];
   const localStorage={getItem(k){if(denied)throw Error('denied');return storage.get(k)||null;}, setItem(k,v){if(denied)throw Error('denied');storage.set(k,v);}};
   const window={location:new URL(url), localStorage, TRIDENT_ANALYTICS_CONFIG:config, fetch:async(...args)=>{fetches.push(args);}};
+  if(gtag)window.gtag=gtag;
   const document={referrer,addEventListener(k,f){events[k]=f;},createElement(){return {};},head:{appendChild(node){scripts.push(node);}}};
   const navigator={sendBeacon:(...args)=>{beacons.push(args);if(beacon==='throw')throw Error('no');return beacon;}};
   const context={window,document,navigator,URL,URLSearchParams,Blob,Date};
@@ -73,8 +74,16 @@ test('empty or invalid analytics config loads nothing and creates no third-party
   for(const config of [{},{GA4_ID:'',CLARITY_ID:''},{GA4_ID:'bad id',CLARITY_ID:'bad/id'}]) {
     const f=fixture({config});f.api.track('call_tap');assert.equal(f.scripts.length,0);assert.equal(f.window.dataLayer,undefined);assert.equal(f.window.clarity,undefined);
   }
+});
+test('shipped config holds the approved GA4 ID and no Clarity ID',()=>{
   const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../js/analytics-config.js'),'utf8'),context);
-  assert.equal(context.window.TRIDENT_ANALYTICS_CONFIG.GA4_ID,'');assert.equal(context.window.TRIDENT_ANALYTICS_CONFIG.CLARITY_ID,'');
+  assert.equal(context.window.TRIDENT_ANALYTICS_CONFIG.GA4_ID,'G-8LB3TBE56Q');assert.equal(context.window.TRIDENT_ANALYTICS_CONFIG.CLARITY_ID,'');
+});
+test('page with the head Google tag: no second loader or config, conversions still reach gtag',()=>{
+  const calls=[];const f=fixture({config:{GA4_ID:'G-ABC123',CLARITY_ID:''},gtag:(...a)=>calls.push(a)});
+  assert.equal(f.scripts.length,0);assert.equal(calls.length,0);
+  f.api.track('call_tap');f.api.track('form_start');f.api.track('form_submit');
+  assert.deepEqual(calls.map(c=>c[1]),['click_call','generate_lead']);
 });
 test('configured IDs load asynchronous GA/Clarity and emit sanitized page view and conversion events',()=>{
   const f=fixture({config:{GA4_ID:'G-ABC123',CLARITY_ID:'abc123'}});
